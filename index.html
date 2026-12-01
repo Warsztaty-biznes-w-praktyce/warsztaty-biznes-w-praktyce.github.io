@@ -1929,9 +1929,9 @@ function etfPo(id){ var op=etfOpcje(); return op.filter(function(o){ return o.id
     function zz(x){ return (x>0?'+':'')+zl(x); }
     function render(){ var R=wyplataAwaryjna(wejscie(), {belka:DB.notowania.belka, koszt:PAR.WYPLATA_KOSZT, prog_dolka:PAR.WYPLATA_PROG_DOLKA});
       var nazwy={poduszka:'Poduszka (gotówka)', obligacje:'Obligacje skarbowe'}, o='';
-      if(R.kroki.length){ o+='<div class="tbl-wrap"><table><thead><tr><th>Kolejno</th><th>Sprzedaż, zł</th><th>Podatek i koszt, zł</th><th>Na rękę, zł</th><th>Zostaje, zł</th></tr></thead><tbody>'
-        +R.kroki.map(function(k,i){ return '<tr><td>'+(i+1)+'. '+esc(nazwy[k.zrodlo]||k.nazwa)+(k.zysk_proc!=null&&k.zrodlo!=='poduszka'?' <span class="small">('+(k.zysk_proc>=0?'+':'')+pct(100*k.zysk_proc)+' wobec wpłat)</span>':'')+'</td><td>'+zl(k.sprzedaz)+'</td><td>'+zl(k.podatek+k.koszt)+'</td><td>'+zl(k.netto)+'</td><td>'+zl(k.zostaje)+'</td></tr>'; }).join('')
-        +'</tbody><tfoot><tr class="tot"><td>RAZEM</td><td></td><td>'+zl(R.podatek+R.koszt)+'</td><td>'+zl(R.wyplacono)+'</td><td></td></tr></tfoot></table></div>'; }
+      if(R.kroki.length){ o+='<div class="tbl-wrap"><table><thead><tr><th>Kolejno</th><th>Sprzedaż</th><th>Na rękę</th></tr></thead><tbody>'
+        +R.kroki.map(function(k,i){ return '<tr><td>'+(i+1)+'. '+esc(nazwy[k.zrodlo]||k.nazwa)+(k.zysk_proc!=null&&k.zrodlo!=='poduszka'?' <span class="small">('+(k.zysk_proc>=0?'+':'')+pct(100*k.zysk_proc)+' wobec wpłat)</span>':'')+'<br><span class="small">podatek i koszt '+zl(k.podatek+k.koszt)+', zostaje '+zl(k.zostaje)+'</span></td><td>'+zl(k.sprzedaz)+'</td><td>'+zl(k.netto)+'</td></tr>'; }).join('')
+        +'</tbody><tfoot><tr class="tot"><td>RAZEM<br><span class="small">podatek i koszt '+zl(R.podatek+R.koszt)+'</span></td><td></td><td>'+zl(R.wyplacono)+'</td></tr></tfoot></table></div>'; }
       var T=WY.zdania;
       o+='<ul class="szkl">'+R.zdania.map(function(z){ var t=T[z.kod]; if(!t) return '';
         var s=t.tresc.replace(/\{(\w+)\}/g,function(_,k){ var x=z[k]; if(x==null) return ''; if(k==='wynik') return zz(x); if(k==='spadek') return pct(100*x); return zl(x); });
